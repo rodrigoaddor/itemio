@@ -15,11 +15,7 @@ public record BlockRec(BlockPos pos, Direction side) {
     public static BlockRec of(Level world, Player player, BlockPos pos, Direction side) {
         if (!world.getBlockState(pos.relative(side)).isAir()) {
             BlockPos diff = player.blockPosition().subtract(pos);
-            //? if >=1.21.2 {
-            /*side = Direction.getNearest(diff.getX(), diff.getY(), diff.getZ(), player.getDirection());
-            *///?} else {
-            side = Direction.getNearest(diff.getX(), diff.getY(), diff.getZ());
-            //?}
+            side = Direction.getNearest(diff.getX(), diff.getY(), diff.getZ(), player.getDirection());
         }
         return new BlockRec(pos, side);
     }
@@ -40,14 +36,14 @@ public record BlockRec(BlockPos pos, Direction side) {
     }
 
     public net.minecraft.world.phys.BlockHitResult toBlockHitResult() {
-        return new net.minecraft.world.phys.BlockHitResult(pos.getCenter(), side, pos, false);
+        return new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(pos), side, pos, false);
     }
 
     public Vec3 getParticlePosition() {
-        return pos().getCenter().relative(side, 0.75f);
+        return Vec3.atCenterOf(pos()).relative(side, 0.75f);
     }
 
     public boolean isTooFar(Player player) {
-        return player.getEyePosition().distanceToSqr(pos.getCenter()) > MAX_BREAK_SQUARED_DISTANCE;
+        return player.getEyePosition().distanceToSqr(Vec3.atCenterOf(pos)) > MAX_BREAK_SQUARED_DISTANCE;
     }
 }

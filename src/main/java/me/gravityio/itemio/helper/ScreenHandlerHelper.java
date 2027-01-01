@@ -11,7 +11,6 @@ import net.minecraft.world.inventory.FurnaceResultSlot;
 import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -266,7 +265,7 @@ public class ScreenHandlerHelper {
         }
 
         Helper.leftClickSlot(manager, player, splitSlotId);
-        Helper.quickcraftSlots(manager, player, freeNeeded, GLFW.GLFW_MOUSE_BUTTON_1);
+        Helper.quickcraftSlots(manager, player, freeNeeded, 0);
         Helper.leftClickSlot(manager, player, splitSlotId);
 
         return freeNeeded;

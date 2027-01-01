@@ -2,10 +2,13 @@
 A Fabric mod to allow for easy input and output into and out of inventories 
 without needing to open their inventories.
 
-**Requires [FAPI](${fabric_api_url}) and [YACL](${yacl_url})**\
-**Recommends [Modmenu](${modmenu_url})**\
+**Requires [FAPI](https://modrinth.com/mod/fabric-api) and [YACL](https://modrinth.com/mod/yacl)**\
+**Recommends [Modmenu](https://modrinth.com/mod/modmenu)**\
 **Need on Client: ✅  Need on Server: ❌**\
 **Report any Issues on [GitHub](https://github.com/GravityCY/QuickStore/issues) or my [Discord Server](https://discord.gg/Ef4Z22gnqj)**
+
+The `26.4` branch builds for Minecraft Java Edition 26.4.1 with Java 25.
+Use `./gradlew genSources` to generate sources from the unobfuscated game, `./gradlew runClient` to launch Fabric, and `./gradlew build` to package the mod in `build/libs`. Run `./gradlew runClientGameTest` for the inventory transfer smoke test.
 
 ___
 

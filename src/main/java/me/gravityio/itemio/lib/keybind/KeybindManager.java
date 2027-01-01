@@ -1,7 +1,7 @@
 package me.gravityio.itemio.lib.keybind;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.NotNull;
 
@@ -22,17 +22,16 @@ public class KeybindManager {
 
     public static void init() {
         for (KeybindWrapper bind : binds) {
-            KeyBindingHelper.registerKeyBinding(bind.bind);
+            KeyMappingHelper.registerKeyMapping(bind.bind);
         }
     }
 
     public static void tick(Minecraft client) {
-        var handle = client.getWindow().getWindow();
         for (KeybindWrapper bind : binds) {
-            if (!bind.workInScreen && client.screen != null) continue;
+            if (!bind.workInScreen && client.gui.screen() != null) continue;
 
             boolean prevDown = bind.down;
-            bind.down = InputConstants.isKeyDown(handle, KeyBindingHelper.getBoundKeyOf(bind.bind).getValue());
+            bind.down = InputConstants.isKeyDown(KeyMappingHelper.getBoundKeyOf(bind.bind).getValue());
             if (bind.down)
                 bind.internalWhilePressed();
             if (bind.down && !prevDown)

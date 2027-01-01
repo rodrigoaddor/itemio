@@ -1,1 +1,1 @@
-- Increased the timeout limit when waiting for the server to respond (500ms -> 2000ms)
+- Ported ItemIO to Minecraft 26.4.1 and Java 25.

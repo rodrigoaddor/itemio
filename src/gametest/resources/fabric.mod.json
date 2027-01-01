@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "itemio-smoke-test",
+  "version": "1.0.0",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["me.gravityio.itemio.ItemIOSmokeTest"]
+  }
+}

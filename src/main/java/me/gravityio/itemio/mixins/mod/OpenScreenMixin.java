@@ -1,7 +1,7 @@
 package me.gravityio.itemio.mixins.mod;
 
 import me.gravityio.itemio.ItemIO;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import org.spongepowered.asm.mixin.Mixin;
@@ -9,12 +9,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Minecraft.class)
+@Mixin(Gui.class)
 public class OpenScreenMixin {
 
     @Inject(method = "setScreen", at = @At("HEAD"), cancellable = true)
     private void itemio$cancelSetScreen(Screen screen, CallbackInfo ci) {
-        if (!ItemIO.INSTANCE.waiting || !(screen instanceof AbstractContainerScreen<?>)) return;
+        if (ItemIO.INSTANCE == null || !ItemIO.INSTANCE.waiting || !(screen instanceof AbstractContainerScreen<?>)) return;
         ci.cancel();
     }
 }

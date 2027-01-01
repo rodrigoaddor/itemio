@@ -79,19 +79,19 @@ public class KeybindWrapper {
         return this.bind.consumeClick();
     }
 
-    public static KeybindWrapper of(String translationKey, int code, String category) {
+    public static KeybindWrapper of(String translationKey, int code, KeyMapping.Category category) {
         return of(translationKey, code, category, null, null);
     }
 
-    public static KeybindWrapper of(String translationKey, int code, String category, Runnable onPressed) {
+    public static KeybindWrapper of(String translationKey, int code, KeyMapping.Category category, Runnable onPressed) {
         return of(translationKey, code, category, onPressed, null);
     }
 
-    public static KeybindWrapper of(String translationKey, int code, String category, Runnable onPressed, Runnable isPressed) {
+    public static KeybindWrapper of(String translationKey, int code, KeyMapping.Category category, Runnable onPressed, Runnable isPressed) {
         return new KeybindWrapper(new KeyMapping(translationKey, code, category), onPressed, isPressed);
     }
 
-    public static KeybindWrapper of(String translationKey, int code, String category, Runnable whilePressed, Runnable onPressed, Runnable onRelease) {
+    public static KeybindWrapper of(String translationKey, int code, KeyMapping.Category category, Runnable whilePressed, Runnable onPressed, Runnable onRelease) {
         return new KeybindWrapper(new KeyMapping(translationKey, code, category), whilePressed, onPressed, onRelease);
     }
 

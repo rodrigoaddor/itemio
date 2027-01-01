@@ -2,6 +2,7 @@ package me.gravityio.itemio;
 
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
 public class ModEvents {
@@ -18,15 +19,15 @@ public class ModEvents {
     );
 
     /**
-     * When a key has been pressed at the top level close to the GLFW callbacks.<br><br>
+     * When a key has been pressed at the top level before Minecraft handles it.<br><br>
      *
      * returning true will cancel the minecraft key
      */
     public static Event<OnKey> ON_KEY = EventFactory.createArrayBacked(OnKey.class,
-        (listeners) -> (key, scancode, action, modifiers) -> {
+        (listeners) -> (action, event) -> {
             boolean cancel = false;
             for (OnKey listener : listeners) {
-                if (listener.onKey(key, scancode, action, modifiers))
+                if (listener.onKey(action, event))
                     cancel = true;
             }
             return cancel;
@@ -38,7 +39,7 @@ public class ModEvents {
     }
 
     public interface OnKey {
-        boolean onKey(int key, int scancode, int action, int modifiers);
+        boolean onKey(int action, KeyEvent event);
     }
 
 }
